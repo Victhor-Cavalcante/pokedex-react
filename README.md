@@ -2,7 +2,7 @@
 
 **Disciplina:** Tecnologia para Frontend Avançado — UNIESP, 2026.2  
 **Responsável por este módulo de UI:** José Victhor Cavalcante Lima  
-**Equipe:** inserir os nomes completos de todos antes de realizar a entrega coletiva.
+**Equipe:** inserir os nomes completos dos integrantes antes da entrega. Contribuições individuais disponíveis no histórico de branches e Pull Requests.
 
 ## Entregas e rotas
 
@@ -14,30 +14,36 @@
 
 A interface baseia-se em duas referências trazidas pelo responsável: Pokédex vermelha em formato de dispositivo e um catálogo claro com painel lateral de filtros e ficha de detalhes. A aplicação usa **React, TypeScript, Vite, React Router e MUI**.
 
-## Importante: escopo técnico
+## Estado atual da aplicação
 
-**Esta entrega é um front-end demonstrativo, não é o produto integrado.** `src/data/pokemon.ts` contém **24 registros de demonstração**, utilizados para testar os componentes visualmente. Busca, filtros, paginação e navegação entre Pokémon operam apenas sobre esses dados locais. Não há chamadas à PokéAPI, autenticação, servidor ou persistência.
+- A página `/pokedex` consulta os **primeiros 60 Pokémon** diretamente na PokéAPI (via `src/services/pokeapi.ts`).
+- Os filtros, busca por nome/número, ordenação e paginação funcionam sobre **esses 60 Pokémon carregados**, não sobre toda a base da API.
+- O modal exibe detalhes e busca descrição/habitat no endpoint de espécies quando necessário.
+- O chatbot de Victor está integrado em `src/chatbot/` e aparece sobre o layout existente.
+- No modo padrão, o assistente responde perguntas objetivas sobre Pokémon consultando a PokéAPI, sem chave. Esse modo **não é um chatbot generativo**.
+- O backend Java/Spring Boot em `server/pokedex` permite usar um chatbot generativo via Groq, sujeito a chave válida, servidor iniciado e conexão de rede.
 
-As ilustrações dos Pokémon são mostradas por URLs públicas de sprites (repositório PokeAPI/sprites no GitHub), **sem consumir endpoints da API**. Precisam de acesso à internet e podem falhar caso a origem esteja indisponível. Não distribuir essas imagens como propriedade do projeto.
-
-## Executar
+## Executar o projeto
 
 ```bash
 npm install
 npm run dev
 ```
 
-Acesse o endereço que o Vite mostrar (geralmente `http://localhost:5173`). Execute `npm run build` para validar o bundle antes da entrega.
+Use o endereço que o Vite imprimir (por exemplo, `http://localhost:5173/pokedex`; se a porta estiver ocupada, pode ser `5174` ou `5175`). Confira `npm run build` antes de entregar.
 
-## Como os colegas devem integrar a API
+### Chatbot básico (sem chave)
 
-1. Substituir `samplePokemon` por dados reais, mapeando os resultados para o tipo `Pokemon` em `src/data/pokemon.ts`.
-2. Manter as props dos componentes `PokemonCard` e `PokemonDetails`; eles não precisam saber de onde os dados vieram.
-3. Integrar os serviços e hooks de dados em `pages/PokedexPage.tsx`, incluindo estados `loading`, `error`, `empty` e navegação de páginas remota.
-4. Revisar a abordagem de filtros e ordenação quando o catálogo passar a contemplar a Pokédex inteira; atualmente são locais.
-5. Remover a identificação "PROTÓTIPO UI" e os avisos de dados demonstrativos somente após a integração.
+O comportamento padrão faz consultas reais à PokéAPI. Exemplos: `Qual é o tipo do Pikachu?`, `Pokémon 25`, `Qual a altura do Charizard?`. A resposta exige internet; perguntas livres fora desse formato recebem orientações de uso ou mensagem de não encontrado.
 
-**Ao integrar no repositório do grupo:** evite sobrescrever `App.tsx` e `main.tsx` existentes. Mescle as novas rotas, imports e estilos. A cor vermelha e o nome DexLab são propostas visuais sujeitas à validação do grupo.
+### Chatbot generativo (opcional)
+
+1. No backend, configure a variável de ambiente `GROQ_API_KEY` no **seu próprio computador**; nunca publique a chave em arquivos versionados.
+2. Em outro terminal, rode `cd server/pokedex && ./mvnw spring-boot:run` (requer Java compatível com o `pom.xml`).
+3. Na raiz do frontend, crie um arquivo local `.env.local` com `VITE_CHAT_USE_MOCK=false` e `VITE_CHAT_API_URL=http://localhost:8080`.
+4. Reinicie o Vite e teste o envio de uma mensagem. Se a porta do frontend for alterada, confira `CORS_ALLOWED_ORIGINS` no backend.
+
+O modo generativo depende do serviço Groq; não foi validado automaticamente neste repositório.
 
 ## Responsividade e UX
 
