@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Modal } from '@mui/material';
-import { allTypes, samplePokemon, typeGlyphs, typeLabels, type Pokemon, type PokemonType } from '../data/pokemon';
+import { allTypes, typeGlyphs, typeLabels, type Pokemon, type PokemonType } from '../data/pokemon';
 import { PokemonDetails } from './PokemonDetails';
 import { PokemonMiniCard } from './PokemonMiniCard';
 
@@ -9,24 +9,24 @@ const DESCRIPTION_ID = 'pdm-description';
 const noop = () => {};
 const sameTypes = (a: PokemonType[], b: PokemonType[]) => a.length === b.length && a.every((type, i) => type === b[i]);
 
-export function PokemonDetailModal({ pokemon, open, onClose, onPokemonChange }: { pokemon: Pokemon; open: boolean; onClose: () => void; onPokemonChange: (pokemon: Pokemon) => void }) {
+export function PokemonDetailModal({ pokemon, pokemonList, open, onClose, onPokemonChange }: { pokemon: Pokemon; pokemonList: Pokemon[]; open: boolean; onClose: () => void; onPokemonChange: (pokemon: Pokemon) => void }) {
   const [appliedTypes, setAppliedTypes] = useState<PokemonType[]>([pokemon.types[0]]);
   const [draftTypes, setDraftTypes] = useState<PokemonType[]>([pokemon.types[0]]);
   const [panelOpen, setPanelOpen] = useState(false);
 
   const typeCounts = useMemo(() => {
     const counts = {} as Record<PokemonType, number>;
-    allTypes.forEach(type => { counts[type] = samplePokemon.filter(item => item.types.includes(type)).length; });
+    allTypes.forEach(type => { counts[type] = pokemonList.filter(item => item.types.includes(type)).length; });
     return counts;
-  }, []);
+  }, [pokemonList]);
 
   const visiblePokemon = useMemo(
-    () => samplePokemon.filter(item => appliedTypes.some(type => item.types.includes(type))),
-    [appliedTypes],
+    () => pokemonList.filter(item => appliedTypes.some(type => item.types.includes(type))),
+    [appliedTypes, pokemonList],
   );
 
   const ensureVisiblePokemon = (types: PokemonType[]) => {
-    const nextVisible = samplePokemon.filter(item => types.some(type => item.types.includes(type)));
+    const nextVisible = pokemonList.filter(item => types.some(type => item.types.includes(type)));
     if (nextVisible.length && !nextVisible.some(item => item.id === pokemon.id)) onPokemonChange(nextVisible[0]);
   };
 
