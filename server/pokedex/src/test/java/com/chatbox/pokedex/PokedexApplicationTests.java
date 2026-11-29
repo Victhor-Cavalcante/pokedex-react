@@ -7,8 +7,14 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.web.context.WebApplicationContext;
 
+import com.chatbox.pokedex.dto.ChatRequest;
+import com.chatbox.pokedex.service.GroqService;
+
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.options;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
@@ -19,6 +25,9 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 @SpringBootTest
 class PokedexApplicationTests {
 
+	@MockitoBean
+	private GroqService groqService;
+
 	@Autowired
 	private WebApplicationContext webApplicationContext;
 
@@ -27,6 +36,7 @@ class PokedexApplicationTests {
 	@BeforeEach
 	void setUp() {
 		mockMvc = MockMvcBuilders.webAppContextSetup(webApplicationContext).build();
+		when(groqService.enviar(any(ChatRequest.class))).thenReturn("Resposta simulada.");
 	}
 
 	@Test
@@ -34,7 +44,7 @@ class PokedexApplicationTests {
 	}
 
 	@Test
-	void echoesMessage() throws Exception {
+	void returnsModelReply() throws Exception {
 		mockMvc.perform(post("/chat")
 				.contentType(MediaType.APPLICATION_JSON)
 				.content("""
@@ -42,7 +52,7 @@ class PokedexApplicationTests {
 						"""))
 				.andExpect(status().isOk())
 				.andExpect(content().json("""
-						{"reply":"Eco: oi"}
+						{"reply":"Resposta simulada."}
 						"""));
 
 		mockMvc.perform(post("/chat")
@@ -51,7 +61,7 @@ class PokedexApplicationTests {
 						{"message":"oi","history":[{"role":"user","content":"olá"},{"role":"assistant","content":"Olá!"}]}
 						"""))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.reply").value("Eco: oi"));
+				.andExpect(jsonPath("$.reply").value("Resposta simulada."));
 
 		mockMvc.perform(post("/chat")
 				.contentType(MediaType.APPLICATION_JSON)
@@ -59,7 +69,7 @@ class PokedexApplicationTests {
 						{"message":"oi","history":null}
 						"""))
 				.andExpect(status().isOk())
-				.andExpect(jsonPath("$.reply").value("Eco: oi"));
+				.andExpect(jsonPath("$.reply").value("Resposta simulada."));
 	}
 
 	@Test
