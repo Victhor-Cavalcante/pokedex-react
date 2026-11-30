@@ -2,7 +2,7 @@
 
 **Disciplina:** Tecnologia para Frontend Avançado — UNIESP, 2026.2  
 **Responsável por este módulo de UI:** José Victhor Cavalcante Lima  
-**Equipe:** inserir os nomes completos dos integrantes antes da entrega. Contribuições individuais disponíveis no histórico de branches e Pull Requests.
+**Equipe:** Joao victor pereira do nascimento, Samuel Prado, Sérgio Henry Reis, Matheus Webster Medeiros Ramos, José Victhor Cavalcante Lima.
 
 ## Entregas e rotas
 
