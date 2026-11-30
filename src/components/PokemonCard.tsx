@@ -3,37 +3,31 @@ import type { Pokemon, PokemonType } from '../data/pokemon';
 import { artworkUrl, typeColors } from '../data/pokemon';
 import { TypeBadge } from './TypeBadge';
 
-const typePastels: Record<PokemonType, string> = {
-  grass: '#EAF5EE',
-  fire: '#FCEEE8',
-  water: '#EAF3FC',
-  electric: '#FFF7D9',
-  psychic: '#F3ECFA',
-  fairy: '#FCEFF4',
-  poison: '#F3ECF8',
-  ground: '#F5EFE4',
-  rock: '#F1ECE5',
-  ice: '#EAF5F8',
-  normal: '#F3EFEA',
-  dragon: '#EDF0FB',
-  ghost: '#EFEAF5',
-  bug: '#EEF4E3',
-  fighting: '#F8ECE6',
-  flying: '#EDF4FC',
+const coresPasteis: Record<PokemonType, string> = {
+  grass: '#EAF5EE', fire: '#FCEEE8', water: '#EAF3FC', electric: '#FFF7D9',
+  psychic: '#F3ECFA', fairy: '#FCEFF4', poison: '#F3ECF8', ground: '#F5EFE4',
+  rock: '#F1ECE5', ice: '#EAF5F8', normal: '#F3EFEA', dragon: '#EDF0FB',
+  ghost: '#EFEAF5', bug: '#EEF4E3', fighting: '#F8ECE6', flying: '#EDF4FC',
 };
 
-export function PokemonCard({ pokemon, selected, onSelect }: { pokemon: Pokemon; selected: boolean; onSelect: (pokemon: Pokemon) => void }) {
-  const primaryType = pokemon.types[0];
-  const accent = typeColors[primaryType];
+type Props = {
+  pokemon: Pokemon;
+  selecionado: boolean;
+  aoSelecionar: (pokemon: Pokemon) => void;
+};
+
+export function PokemonCard({ pokemon, selecionado, aoSelecionar }: Props) {
+  const tipoPrincipal = pokemon.types[0];
+  const cor = typeColors[tipoPrincipal];
 
   return (
     <button
       type="button"
-      className={`pokemon-card ${selected ? 'is-selected' : ''}`}
-      onClick={() => onSelect(pokemon)}
-      aria-pressed={selected}
+      className={`pokemon-card ${selecionado ? 'is-selected' : ''}`}
+      onClick={() => aoSelecionar(pokemon)}
+      aria-pressed={selecionado}
       aria-label={`Abrir detalhes de ${pokemon.name}, número ${pokemon.id}`}
-      style={{ '--card-accent': accent, '--card-tint': typePastels[primaryType] } as CSSProperties}
+      style={{ '--card-accent': cor, '--card-tint': coresPasteis[tipoPrincipal] } as CSSProperties}
     >
       <span className="card-frame">
         <span className="card-header">
@@ -47,12 +41,12 @@ export function PokemonCard({ pokemon, selected, onSelect }: { pokemon: Pokemon;
             src={artworkUrl(pokemon.id)}
             loading="lazy"
             alt={`Ilustração de ${pokemon.name}`}
-            onError={event => { event.currentTarget.style.opacity = '0'; }}
+            onError={e => { e.currentTarget.style.opacity = '0'; }}
           />
         </span>
 
         <span className="card-types">
-          {pokemon.types.map(type => <TypeBadge key={type} type={type} />)}
+          {pokemon.types.map(tipo => <TypeBadge key={tipo} tipo={tipo} />)}
         </span>
 
         <span className="card-info">
