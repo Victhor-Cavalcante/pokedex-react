@@ -56,17 +56,30 @@ export function mapPokemon(data: PokemonApi): Pokemon {
   };
 }
 
-/** Carrega 60 espécies reais em lotes pequenos para limitar requisições simultâneas. */
-export async function getPokemonCatalog(signal?: AbortSignal): Promise<Pokemon[]> {
-  const list = await requestJson<PokemonListResponse>(`${API_URL}/pokemon?limit=60&offset=0`, signal);
-  const result: Pokemon[] = [];
-  const BATCH_SIZE = 8;
-  for (let i = 0; i < list.results.length; i += BATCH_SIZE) {
-    const batch = list.results.slice(i, i + BATCH_SIZE);
-    const items = await Promise.all(batch.map(item => requestJson<PokemonApi>(item.url, signal)));
-    result.push(...items.map(mapPokemon));
+/** Carrega os primeiros 60 Pokémon em lotes e entrega cada resultado assim que chega. */
+export async function getPokemonCatalog(
+  loadedUrls: ReadonlySet<string>,
+  onPokemon: (pokemon: Pokemon, url: string) => void,
+  signal: AbortSignal,
+): Promise<number> {
+  const request = <T>(url: string) =>
+    requestJson<T>(url, AbortSignal.any([signal, AbortSignal.timeout(10000)]));
+  const list = await request<PokemonListResponse>(`${API_URL}/pokemon/?limit=60&offset=0`);
+  const pending = list.results.filter(item => !loadedUrls.has(item.url));
+  const batchSize = 8;
+  let failed = 0;
+
+  for (let i = 0; i < pending.length; i += batchSize) {
+    signal.throwIfAborted();
+    const batch = pending.slice(i, i + batchSize);
+    const results = await Promise.allSettled(batch.map(async item => {
+      const pokemon = mapPokemon(await request<PokemonApi>(item.url));
+      signal.throwIfAborted();
+      onPokemon(pokemon, item.url);
+    }));
+    failed += results.filter(result => result.status === 'rejected').length;
   }
-  return result.sort((a, b) => a.id - b.id);
+  return failed;
 }
 
 export async function getPokemonSpecies(id: number, signal?: AbortSignal): Promise<Pick<Pokemon, 'description' | 'habitat'>> {

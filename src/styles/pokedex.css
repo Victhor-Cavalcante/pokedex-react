@@ -70,3 +70,18 @@
 .pdm-dialog .pdm-close:focus-visible{outline-color:#C92D3D}
 @media(max-width:900px){.pdm-dialog{width:min(96vw,760px);height:min(92dvh,860px)}.pdm-body{grid-template-columns:1fr;grid-template-rows:minmax(260px,42%) minmax(0,1fr)}.pdm-side{border-right:0;border-bottom:1px solid #F0EEEE}.pdm-categories{max-height:168px}.pdm-minicards{flex-direction:row;overflow-x:auto;overflow-y:hidden;padding-bottom:14px}.pdm-minicards .pokemon-mini-card{min-width:220px}}
 @media(max-width:510px){.pdm-dialog{width:calc(100vw - 16px);height:calc(100dvh - 16px);max-height:calc(100dvh - 16px);border-radius:12px}.pdm-close{top:8px;right:8px;width:44px;height:44px}.pdm-side-heading{padding:14px 14px 8px}.pdm-filter-toggle,.pdm-panel-done{min-height:44px}.pdm-applied{padding:0 12px 12px}.pdm-category-panel{padding:12px}.pdm-categories{grid-template-columns:1fr 1fr;max-height:132px}.pdm-minicards{padding:0 12px 12px;gap:8px}.pdm-minicards .pokemon-mini-card{min-width:180px;min-height:56px}.pdm-dialog .detail-header{padding:20px 60px 16px 16px}.pdm-dialog .detail-description,.pdm-dialog .stat-list,.pdm-dialog .detail-measures,.pdm-dialog .habitat-box,.pdm-dialog .detail-nav,.pdm-dialog .detail-disclaimer{margin-left:16px;margin-right:16px}}
+
+.catalog-notice {
+  margin: 0;
+  padding: 12px 19px;
+  background: #fff;
+  color: #586775;
+  border: 1px solid #ecebea;
+}
+.catalog-notice p { margin: 0 0 8px; }
+.catalog-notice button {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: #C92D3D;
+  color: #fff;
+}
